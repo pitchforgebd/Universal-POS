@@ -485,6 +485,15 @@ Route::middleware(['setData', 'auth', 'SetSessionData', 'language', 'timezone', 
     Route::put('sells/update-shipping/{id}', [SellController::class, 'updateShipping']);
     Route::get('shipments', [SellController::class, 'shipments']);
 
+    // delivery challans (চালান)
+    Route::get('challans', [\App\Http\Controllers\ChallanController::class, 'index']);
+    Route::get('challans/search-sales', [\App\Http\Controllers\ChallanController::class, 'searchSales']);
+    Route::get('challans/sale/{transaction_id}', [\App\Http\Controllers\ChallanController::class, 'form'])->whereNumber('transaction_id');
+    Route::post('challans/sale/{transaction_id}', [\App\Http\Controllers\ChallanController::class, 'save'])->whereNumber('transaction_id');
+    Route::get('challans/{id}/print', [\App\Http\Controllers\ChallanController::class, 'print'])->whereNumber('id');
+    Route::post('challans/{id}/delivered', [\App\Http\Controllers\ChallanController::class, 'toggleDelivered'])->whereNumber('id');
+    Route::delete('challans/{id}', [\App\Http\Controllers\ChallanController::class, 'destroy'])->whereNumber('id');
+
     // Bangladesh courier booking (Steadfast, Pathao, RedX)
     Route::get('courier/settings', [\App\Http\Controllers\CourierController::class, 'settings']);
     Route::post('courier/settings', [\App\Http\Controllers\CourierController::class, 'updateSettings']);

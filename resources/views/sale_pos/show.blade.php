@@ -412,6 +412,9 @@
     @if($sell->type != 'sales_order')
     <a href="#" class="print-invoice tw-dw-btn tw-dw-btn-success tw-text-white" data-href="{{route('sell.printInvoice', [$sell->id])}}?package_slip=true"><i class="fas fa-file-alt" aria-hidden="true"></i> @lang("lang_v1.packing_slip")</a>
     @endif
+    @if($sell->type == 'sell' && $sell->status == 'final' && \App\Http\Controllers\ChallanController::allowed())
+    <a href="#" class="btn-modal tw-dw-btn tw-dw-btn-success tw-text-white" data-container=".view_modal" data-href="{{ action([\App\Http\Controllers\ChallanController::class, 'form'], [$sell->id]) }}"><i class="fas fa-truck" aria-hidden="true"></i> @lang('challan.challan')</a>
+    @endif
     @can('print_invoice')
       <a href="#" class="print-invoice tw-dw-btn tw-dw-btn-primary tw-text-white" data-href="{{route('sell.printInvoice', [$sell->id])}}"><i class="fa fa-print" aria-hidden="true"></i> @lang("lang_v1.print_invoice")</a>
     @endcan

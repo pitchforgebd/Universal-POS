@@ -186,5 +186,11 @@
                 {!! Form::text('ref_no_prefixes[sales_order]', $sales_order_prefix, ['class' => 'form-control']); !!}
             </div>
         </div>
+        <div class="col-sm-4">
+            <div class="form-group">
+                {!! Form::label('ref_no_prefixes[challan]', __('challan.challan') . ':') !!}
+                {!! Form::text('ref_no_prefixes[challan]', $business->ref_no_prefixes['challan'] ?? '', ['class' => 'form-control', 'placeholder' => 'CH-']); !!}
+            </div>
+        </div>
     </div>
 </div>

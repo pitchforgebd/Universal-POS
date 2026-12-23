@@ -389,6 +389,14 @@ class AdminSidebarMenu
                             );
                         }
 
+                        if (\App\Http\Controllers\ChallanController::allowed()) {
+                            $sub->url(
+                                action([\App\Http\Controllers\ChallanController::class, 'index']),
+                                __('challan.challans'),
+                                ['icon' => '', 'active' => request()->segment(1) == 'challans']
+                            );
+                        }
+
                         if (auth()->user()->can('sell.payments')) {
                             $sub->url(
                                 action([\App\Http\Controllers\CourierSettlementController::class, 'index']),
