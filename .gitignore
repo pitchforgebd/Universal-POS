@@ -1,0 +1,27 @@
+/node_modules
+/public/hot
+/public/storage
+/storage/*.key
+/storage/
+/vendor
+/.idea
+/.vagrant
+Homestead.json
+Homestead.yaml
+npm-debug.log
+.env
+.scribe
+/public/docs
+
+
+# customer uploads and backups
+/public/uploads/*
+!/public/uploads/index.html
+
+# secrets, database dumps, archives
+.env.*
+!.env.example
+*.sql
+*.sql.gz
+/*.zip
+*.log

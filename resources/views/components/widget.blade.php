@@ -1,0 +1,30 @@
+<div class="{{$class ?? ''}} bk-card tw-mb-4 lg:tw-col-span-2 tw-bg-white tw-shadow-sm tw-rounded-xl tw-ring-1 tw-ring-gray-200"
+    @if (!empty($id)) id="{{ $id }}" @endif>
+    <div class="tw-p-2 sm:tw-p-3">
+        @if (empty($header))
+            @if (!empty($title) || !empty($tool))
+                <div class="box-header">
+                    {!! $icon ?? '' !!}
+                    <h3 class="box-title">{{ $title ?? '' }}</h3>
+                    {!! $tool ?? '' !!}
+
+                    @if (isset($help_text))
+                        <br />
+                        <small>{!! $help_text !!}</small>
+                    @endif
+                </div>
+            @endif
+        @else
+            <div class="box-header">
+                {!! $header !!}
+            </div>
+        @endif
+        <div class="tw-flow-root tw-border-gray-200">
+            <div class="">
+                <div class="tw-py-2 tw-align-middle sm:tw-px-5">
+                    {{ $slot }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
