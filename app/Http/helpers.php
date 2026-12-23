@@ -146,3 +146,20 @@ if (! function_exists('str_ordinal')) {
         return number_format($number).$suffix;
     }
 }
+
+if (! function_exists('bk_icon')) {
+    /**
+     * Inline SVG icon from resources/icons (Phosphor duotone).
+     * Takes the colour of the text around it.
+     */
+    function bk_icon($name, $class = 'tw-size-5 tw-shrink-0')
+    {
+        static $icons = [];
+        if (! isset($icons[$name])) {
+            $file = resource_path('icons/'.basename($name).'.svg');
+            $icons[$name] = $name !== '' && is_file($file) ? trim(file_get_contents($file)) : '';
+        }
+
+        return str_replace('<svg ', '<svg aria-hidden="true" class="'.e($class).'" ', $icons[$name]);
+    }
+}

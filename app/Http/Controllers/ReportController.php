@@ -1106,9 +1106,7 @@ class ReportController extends Controller
             $labels[] = $product->product.' - '.$product->sku.' ('.$product->unit.')';
         }
 
-        $chart = new CommonChart;
-        $chart->labels($labels)
-            ->dataset(__('report.total_unit_sold'), 'column', $values);
+        $chart = CommonChart::barList($labels, __('report.total_unit_sold'), $values, 'qty');
 
         $categories = Category::forDropdown($business_id, 'product');
         $brands = Brands::forDropdown($business_id);
@@ -1154,15 +1152,12 @@ class ReportController extends Controller
 
         $values = [];
         $labels = [];
-        foreach ($expenses as $expense) {
+        foreach ($expenses->sortByDesc('total_expense') as $expense) {
             $values[] = (float) $expense->total_expense;
             $labels[] = ! empty($expense->category) ? $expense->category : __('report.others');
         }
 
-        $chart = new CommonChart;
-        $chart->labels($labels)
-            ->title(__('report.expense_report'))
-            ->dataset(__('report.total_expense'), 'column', $values);
+        $chart = CommonChart::barList($labels, __('report.total_expense'), $values);
 
         $categories = ExpenseCategory::where('business_id', $business_id)
                             ->pluck('name', 'id');

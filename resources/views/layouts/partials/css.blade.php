@@ -88,6 +88,7 @@
 
 <!-- POS theme: dark sidebar, cobalt accent (remove this line to restore the old look) -->
 <link rel="stylesheet" href="{{ asset('css/pos-theme.css?v='.$asset_v.'-'.@filemtime(public_path('css/pos-theme.css'))) }}">
+<link rel="stylesheet" href="{{ asset('css/pos-icons.css?v='.$asset_v.'-'.@filemtime(public_path('css/pos-icons.css'))) }}">
 
 <!-- SaaS console, fee alerts, login page -->
 <link rel="stylesheet" href="{{ asset('css/saas-console.css?v='.@filemtime(public_path('css/saas-console.css'))) }}">

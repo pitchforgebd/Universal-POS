@@ -47,12 +47,7 @@ class AdminSidebarMenu
 
             
                   
-            $menu->url(action([\App\Http\Controllers\HomeController::class, 'index']), __('home.home'), ['icon' => '<svg xmlns="http://www.w3.org/2000/svg" class="tw-size-5 tw-shrink-0" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-            <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
-            <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
-            <path d="M10 12h4v4h-4z" />
-          </svg>', 'active' => request()->segment(1) == 'home'])->order(5);
+            $menu->url(action([\App\Http\Controllers\HomeController::class, 'index']), __('home.home'), ['icon' => bk_icon('house'), 'active' => request()->segment(1) == 'home'])->order(5);
 
             //User management dropdown
             if (auth()->user()->can('user.view') || auth()->user()->can('user.create') || auth()->user()->can('roles.view')) {
@@ -81,14 +76,7 @@ class AdminSidebarMenu
                             );
                         }
                     },
-                    ['icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path>
-                    <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                    <path d="M21 21v-2a4 4 0 0 0 -3 -3.85"></path>
-                  </svg>', ]
+                    ['icon' => bk_icon('users-three'), ]
                 )->order(10);
             }
 
@@ -132,16 +120,7 @@ class AdminSidebarMenu
                             );
                         }
                     },
-                    ['icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path d="M20 6v12a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2z"></path>
-                    <path d="M10 16h6"></path>
-                    <path d="M13 11m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
-                    <path d="M4 8h3"></path>
-                    <path d="M4 12h3"></path>
-                    <path d="M4 16h3"></path>
-                  </svg>', 'id' => 'tour_step4']
+                    ['icon' => bk_icon('address-book'), 'id' => 'tour_step4']
                 )->order(15);
             }
 
@@ -236,15 +215,7 @@ class AdminSidebarMenu
                             ['icon' => '', 'active' => request()->segment(1) == 'warranties']
                         );
                     },
-                    ['icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path d="M12 3l8 4.5v9l-8 4.5l-8 -4.5v-9l8 -4.5"></path>
-                    <path d="M12 12l8 -4.5"></path>
-                    <path d="M8.2 9.8l7.6 -4.6"></path>
-                    <path d="M12 12v9"></path>
-                    <path d="M12 12l-8 -4.5"></path>
-                  </svg>', 'id' => 'tour_step5']
+                    ['icon' => bk_icon('package'), 'id' => 'tour_step5']
                 )->order(20);
             }
 
@@ -290,13 +261,7 @@ class AdminSidebarMenu
                             );
                         }
                     },
-                    ['icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path d="M12 3v12"></path>
-                    <path d="M16 11l-4 4l-4 -4"></path>
-                    <path d="M3 12a9 9 0 0 0 18 0"></path>
-                  </svg>', 'id' => 'tour_step6']
+                    ['icon' => bk_icon('shopping-cart'), 'id' => 'tour_step6']
                 )->order(25);
             }
             //Sell dropdown
@@ -428,13 +393,7 @@ class AdminSidebarMenu
                             );
                         }
                     },
-                    ['icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path d="M12 15v-12"></path>
-                    <path d="M16 7l-4 -4l-4 4"></path>
-                    <path d="M3 12a9 9 0 0 0 18 0"></path>
-                  </svg>', 'id' => 'tour_step7']
+                    ['icon' => bk_icon('cash-register'), 'id' => 'tour_step7']
                 )->order(30);
             }
 
@@ -458,14 +417,7 @@ class AdminSidebarMenu
                             );
                         }
                     },
-                    ['icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
-                    <path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
-                    <path d="M5 17h-2v-4m-1 -8h11v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5"></path>
-                    <path d="M3 9l4 0"></path>
-                  </svg>']
+                    ['icon' => bk_icon('truck')]
                 )->order(35);
             }
 
@@ -489,13 +441,7 @@ class AdminSidebarMenu
                             );
                         }
                     },
-                    ['icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"></path>
-                    <path d="M4 6v6a8 3 0 0 0 16 0v-6"></path>
-                    <path d="M4 12v6a8 3 0 0 0 16 0v-6"></path>
-                  </svg>']
+                    ['icon' => bk_icon('clipboard-text')]
                 )->order(40);
             }
 
@@ -526,13 +472,7 @@ class AdminSidebarMenu
                             );
                         }
                     },
-                    ['icon' => ' <svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2"></path>
-                    <path d="M14.8 8a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1 -1.8 -1"></path>
-                    <path d="M12 6v10"></path>
-                  </svg>']
+                    ['icon' => bk_icon('wallet')]
                 )->order(45);
             }
             //Accounts dropdown
@@ -566,14 +506,7 @@ class AdminSidebarMenu
                             ['icon' => '', 'active' => request()->segment(1) == 'account' && request()->segment(2) == 'payment-account-report']
                         );
                     },
-                    ['icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path d="M3 5m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"></path>
-                    <path d="M3 10l18 0"></path>
-                    <path d="M7 15l.01 0"></path>
-                    <path d="M11 15l2 0"></path>
-                  </svg>']
+                    ['icon' => bk_icon('bank')]
                 )->order(50);
             }
 
@@ -783,65 +716,38 @@ class AdminSidebarMenu
                             );
                         }
                     },
-                    ['icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path d="M8 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h5.697"></path>
-                    <path d="M18 14v4h4"></path>
-                    <path d="M18 11v-4a2 2 0 0 0 -2 -2h-2"></path>
-                    <path d="M8 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"></path>
-                    <path d="M18 18m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path>
-                    <path d="M8 11h4"></path>
-                    <path d="M8 15h3"></path>
-                  </svg>', 'id' => 'tour_step8']
+                    ['icon' => bk_icon('chart-bar'), 'id' => 'tour_step8']
                 )->order(55);
             }
 
             //Backup menu
             if (auth()->user()->can('backup')) {
-                $menu->url(action([\App\Http\Controllers\BackUpController::class, 'index']), __('lang_v1.backup'), ['icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                <path d="M12 18.004h-5.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.38 0 2.57 .811 3.128 1.986"></path>
-                <path d="M19 22v-6"></path>
-                <path d="M22 19l-3 -3l-3 3"></path>
-              </svg>', 'active' => request()->segment(1) == 'backup'])->order(60);
+                $menu->url(action([\App\Http\Controllers\BackUpController::class, 'index']), __('lang_v1.backup'), ['icon' => bk_icon('cloud-arrow-up'), 'active' => request()->segment(1) == 'backup'])->order(60);
             }
 
             //Modules menu
             if (auth()->user()->can('manage_modules')) {
-                $menu->url(action([\App\Http\Controllers\Install\ModulesController::class, 'index']), __('lang_v1.modules'), ['icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-              <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-              <path d="M12 4l-8 4l8 4l8 -4l-8 -4"></path>
-              <path d="M4 12l8 4l8 -4"></path>
-              <path d="M4 16l8 4l8 -4"></path>
-            </svg>', 'active' => request()->segment(1) == 'manage-modules'])->order(60);
+                $menu->url(action([\App\Http\Controllers\Install\ModulesController::class, 'index']), __('lang_v1.modules'), ['icon' => bk_icon('puzzle-piece'), 'active' => request()->segment(1) == 'manage-modules'])->order(60);
             }
 
             //Booking menu
             if (in_array('booking', $enabled_modules) && (auth()->user()->can('crud_all_bookings') || auth()->user()->can('crud_own_bookings'))) {
-                $menu->url(action([\App\Http\Controllers\Restaurant\BookingController::class, 'index']), __('restaurant.bookings'), ['icon' => '<svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-calendar-check"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" /><path d="M15 19l2 2l4 -4" /></svg>', 'active' => request()->segment(1) == 'bookings'])->order(65);
+                $menu->url(action([\App\Http\Controllers\Restaurant\BookingController::class, 'index']), __('restaurant.bookings'), ['icon' => bk_icon('calendar-check'), 'active' => request()->segment(1) == 'bookings'])->order(65);
             }
 
             //Kitchen menu
             if (in_array('kitchen', $enabled_modules)) {
-                $menu->url(action([\App\Http\Controllers\Restaurant\KitchenController::class, 'index']), __('restaurant.kitchen'), ['icon' => '<svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-flame"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12c2 -2.96 0 -7 -1 -8c0 3.038 -1.773 4.741 -3 6c-1.226 1.26 -2 3.24 -2 5a6 6 0 1 0 12 0c0 -1.532 -1.056 -3.94 -2 -5c-1.786 3 -2.791 3 -4 2z" /></svg>', 'active' => request()->segment(1) == 'modules' && request()->segment(2) == 'kitchen'])->order(70);
+                $menu->url(action([\App\Http\Controllers\Restaurant\KitchenController::class, 'index']), __('restaurant.kitchen'), ['icon' => bk_icon('cooking-pot'), 'active' => request()->segment(1) == 'modules' && request()->segment(2) == 'kitchen'])->order(70);
             }
 
             //Service Staff menu
             if (in_array('service_staff', $enabled_modules)) {
-                $menu->url(action([\App\Http\Controllers\Restaurant\OrderController::class, 'index']), __('restaurant.orders'), ['icon' => '<svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="18"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-baseline-density-medium"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 20h16" /><path d="M4 12h16" /><path d="M4 4h16" /></svg>', 'active' => request()->segment(1) == 'modules' && request()->segment(2) == 'orders'])->order(75);
+                $menu->url(action([\App\Http\Controllers\Restaurant\OrderController::class, 'index']), __('restaurant.orders'), ['icon' => bk_icon('fork-knife'), 'active' => request()->segment(1) == 'modules' && request()->segment(2) == 'orders'])->order(75);
             }
 
             //Notification template menu
             if (auth()->user()->can('send_notifications')) {
-                $menu->url(action([\App\Http\Controllers\NotificationTemplateController::class, 'index']), __('lang_v1.notification_templates'), ['icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"></path>
-                    <path d="M3 7l9 6l9 -6"></path>
-                  </svg>', 'active' => request()->segment(1) == 'notification-templates'])->order(80);
+                $menu->url(action([\App\Http\Controllers\NotificationTemplateController::class, 'index']), __('lang_v1.notification_templates'), ['icon' => bk_icon('chat-text'), 'active' => request()->segment(1) == 'notification-templates'])->order(80);
             }
 
             //Settings Dropdown
@@ -928,12 +834,7 @@ class AdminSidebarMenu
                             );
                         }
                     },
-                    ['icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"></path>
-                    <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"></path>
-                  </svg>', 'id' => 'tour_step3']
+                    ['icon' => bk_icon('gear-six'), 'id' => 'tour_step3']
                 )->order(85);
             }
         });
@@ -952,37 +853,34 @@ class AdminSidebarMenu
     {
         Menu::create('admin-sidebar-menu', function ($menu) {
             $seg2 = request()->segment(2);
-            $icon = function ($paths) {
-                return '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">' . $paths . '</svg>';
-            };
             $isSa = request()->segment(1) == 'superadmin';
 
             $open_tickets = auth()->user()->can('saas.support') ? \Modules\Superadmin\Entities\SaasTicket::where('status', 'open')->count() : 0;
             // [permission, path, text, active, icon]; a line without a path is a heading, shown only when something under it is
             $items = [
-                ['', 'superadmin', __('superadmin::saas.dash_title'), $isSa && empty($seg2), '<path d="M4 4h6v8h-6z" /><path d="M4 16h6v4h-6z" /><path d="M14 12h6v8h-6z" /><path d="M14 4h6v4h-6z" />'],
+                ['', 'superadmin', __('superadmin::saas.dash_title'), $isSa && empty($seg2), 'squares-four'],
                 [null, null, __('superadmin::saas.grp_subscribers')],
-                ['', 'superadmin/business', __('superadmin::saas.all_subscribers'), $isSa && in_array($seg2, ['business', 'users']) && request()->segment(3) != 'create', '<path d="M3 21l18 0" /><path d="M5 21v-14l8 -4v18" /><path d="M19 21v-10l-6 -4" /><path d="M9 9l0 .01" /><path d="M9 12l0 .01" /><path d="M9 15l0 .01" /><path d="M9 18l0 .01" />'],
-                ['add_shops', 'superadmin/business/create', __('superadmin::saas.add_subscriber'), $isSa && $seg2 == 'business' && request()->segment(3) == 'create', '<path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M16 19h6" /><path d="M19 16v6" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4" />'],
-                ['support', 'superadmin/tickets', __('superadmin::saas.tickets') . ($open_tickets ? " ($open_tickets)" : ''), $isSa && $seg2 == 'tickets', '<path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M15 15l3.35 3.35" /><path d="M9 15l-3.35 3.35" /><path d="M5.65 5.65l3.35 3.35" /><path d="M18.35 5.65l-3.35 3.35" />'],
+                ['', 'superadmin/business', __('superadmin::saas.all_subscribers'), $isSa && in_array($seg2, ['business', 'users']) && request()->segment(3) != 'create', 'storefront'],
+                ['add_shops', 'superadmin/business/create', __('superadmin::saas.add_subscriber'), $isSa && $seg2 == 'business' && request()->segment(3) == 'create', 'user-plus'],
+                ['support', 'superadmin/tickets', __('superadmin::saas.tickets') . ($open_tickets ? " ($open_tickets)" : ''), $isSa && $seg2 == 'tickets', 'lifebuoy'],
                 [null, null, __('superadmin::saas.grp_billing')],
-                ['fees', 'superadmin/fees', __('superadmin::saas.fee_collection'), $isSa && $seg2 == 'fees', '<path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" /><path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />'],
-                ['fees', 'superadmin/superadmin-subscription', __('superadmin::saas.subscription_history'), $isSa && in_array($seg2, ['superadmin-subscription', 'edit-subscription']), '<path d="M3 5m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" /><path d="M3 10l18 0" /><path d="M7 15l.01 0" /><path d="M11 15l2 0" />'],
-                ['packages', 'superadmin/packages', __('superadmin::saas.packages'), $isSa && $seg2 == 'packages', '<path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /><path d="M12 12l8 -4.5" /><path d="M12 12l0 9" /><path d="M12 12l-8 -4.5" />'],
-                ['packages', 'superadmin/coupons', __('superadmin::saas.coupons'), $isSa && $seg2 == 'coupons', '<path d="M15 5l0 2" /><path d="M15 11l0 2" /><path d="M15 17l0 2" /><path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-3a2 2 0 0 0 0 -4v-3a2 2 0 0 1 2 -2" />'],
-                ['reports', 'superadmin/reports/income', __('superadmin::saas.income_report'), $isSa && $seg2 == 'reports', '<path d="M3 12m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /><path d="M9 8m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /><path d="M15 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" />'],
+                ['fees', 'superadmin/fees', __('superadmin::saas.fee_collection'), $isSa && $seg2 == 'fees', 'hand-coins'],
+                ['fees', 'superadmin/superadmin-subscription', __('superadmin::saas.subscription_history'), $isSa && in_array($seg2, ['superadmin-subscription', 'edit-subscription']), 'clock-counter-clockwise'],
+                ['packages', 'superadmin/packages', __('superadmin::saas.packages'), $isSa && $seg2 == 'packages', 'package'],
+                ['packages', 'superadmin/coupons', __('superadmin::saas.coupons'), $isSa && $seg2 == 'coupons', 'ticket'],
+                ['reports', 'superadmin/reports/income', __('superadmin::saas.income_report'), $isSa && $seg2 == 'reports', 'chart-line-up'],
                 [null, null, __('superadmin::saas.grp_outreach')],
-                ['messages', 'superadmin/notices', __('superadmin::saas.notices'), $isSa && $seg2 == 'notices', '<path d="M18 8a3 3 0 0 1 0 6" /><path d="M10 8v11a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-5" /><path d="M12 8h0l4.524 -3.77a.9 .9 0 0 1 1.476 .692v12.156a.9 .9 0 0 1 -1.476 .692l-4.524 -3.77h-8a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h8" />'],
-                ['messages', 'superadmin/communicator', __('superadmin::saas.send_message'), $isSa && $seg2 == 'communicator', '<path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" /><path d="M3 7l9 6l9 -6" />'],
-                ['owner', 'superadmin/reminders', __('superadmin::saas.reminders'), $isSa && $seg2 == 'reminders', '<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" />'],
-                ['owner', 'superadmin/frontend-pages', __('superadmin::saas.public_pages'), $isSa && $seg2 == 'frontend-pages', '<path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /><path d="M9 13l6 0" /><path d="M9 17l4 0" />'],
+                ['messages', 'superadmin/notices', __('superadmin::saas.notices'), $isSa && $seg2 == 'notices', 'megaphone'],
+                ['messages', 'superadmin/communicator', __('superadmin::saas.send_message'), $isSa && $seg2 == 'communicator', 'paper-plane-tilt'],
+                ['owner', 'superadmin/reminders', __('superadmin::saas.reminders'), $isSa && $seg2 == 'reminders', 'bell-ringing'],
+                ['owner', 'superadmin/frontend-pages', __('superadmin::saas.public_pages'), $isSa && $seg2 == 'frontend-pages', 'globe'],
                 [null, null, __('superadmin::saas.grp_system')],
-                ['owner', 'superadmin/staff', __('superadmin::saas.staff'), $isSa && $seg2 == 'staff', '<path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M21 21v-2a4 4 0 0 0 -3 -3.85" />'],
-                ['owner', 'superadmin/activity', __('superadmin::saas.activity'), $isSa && $seg2 == 'activity', '<path d="M12 8l0 4l2 2" /><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5" />'],
-                ['owner', 'superadmin/settings', __('superadmin::saas.settings'), $isSa && $seg2 == 'settings', '<path d="M4 10a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M6 4v4" /><path d="M6 12v8" /><path d="M10 16a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M12 4v10" /><path d="M12 18v2" /><path d="M16 7a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M18 4v1" /><path d="M18 9v11" />'],
-                ['owner', 'manage-modules', __('lang_v1.modules'), request()->segment(1) == 'manage-modules', '<path d="M12 4l-8 4l8 4l8 -4l-8 -4" /><path d="M4 12l8 4l8 -4" /><path d="M4 16l8 4l8 -4" />'],
-                ['owner', 'backup', __('lang_v1.backup'), request()->segment(1) == 'backup', '<path d="M12 3c-4.97 0 -9 1.79 -9 4s4.03 4 9 4s9 -1.79 9 -4s-4.03 -4 -9 -4" /><path d="M3 7v5c0 2.21 4.03 4 9 4s9 -1.79 9 -4v-5" /><path d="M3 12v5c0 2.21 4.03 4 9 4s9 -1.79 9 -4v-5" />'],
-                ['owner', 'log-viewer', __('superadmin::saas.error_log'), request()->segment(1) == 'log-viewer', '<path d="M12 9v4" /><path d="M12 16h.01" /><path d="M12 3l9 16h-18z" />'],
+                ['owner', 'superadmin/staff', __('superadmin::saas.staff'), $isSa && $seg2 == 'staff', 'users-three'],
+                ['owner', 'superadmin/activity', __('superadmin::saas.activity'), $isSa && $seg2 == 'activity', 'pulse'],
+                ['owner', 'superadmin/settings', __('superadmin::saas.settings'), $isSa && $seg2 == 'settings', 'gear-six'],
+                ['owner', 'manage-modules', __('lang_v1.modules'), request()->segment(1) == 'manage-modules', 'puzzle-piece'],
+                ['owner', 'backup', __('lang_v1.backup'), request()->segment(1) == 'backup', 'cloud-arrow-up'],
+                ['owner', 'log-viewer', __('superadmin::saas.error_log'), request()->segment(1) == 'log-viewer', 'bug'],
             ];
             $order = 0;
             $heading = null;
@@ -991,7 +889,7 @@ class AdminSidebarMenu
                     $heading = $item[2];
                     continue;
                 }
-                [$permission, $path, $text, $active, $paths] = $item;
+                [$permission, $path, $text, $active, $icon] = $item;
                 if ($permission !== '' && ! auth()->user()->can('saas.' . $permission)) {
                     continue;
                 }
@@ -999,7 +897,7 @@ class AdminSidebarMenu
                     $menu->addHeader($heading, ++$order);
                     $heading = null;
                 }
-                $menu->url(url($path), $text, ['icon' => $icon($paths), 'active' => $active])->order(++$order);
+                $menu->url(url($path), $text, ['icon' => bk_icon($icon), 'active' => $active])->order(++$order);
             }
         });
     }

@@ -1,5 +1,5 @@
 @if(!empty($__subscription) && env('APP_ENV') != 'demo')
-<i class="fas fa-info-circle pull-left cursor-pointer" style= "color:white" aria-hidden="true" data-toggle="popover" data-html="true" title="@lang('superadmin::lang.active_package_description')" data-placement="right" data-trigger="hover" data-content="
+<span class="bk-plan-info tw-inline-flex tw-items-center tw-justify-center tw-text-sm tw-text-white theme-btn-bg tw-p-1.5 tw-rounded-lg tw-ring-1 tw-ring-white/10" tabindex="0" data-toggle="popover" data-html="true" title="@lang('superadmin::lang.active_package_description')" data-placement="bottom" data-trigger="hover focus" data-content="
     <table class='table table-condensed'>
      <tr class='text-center'> 
         <td colspan='2'>
@@ -62,5 +62,6 @@
      
     </table>                     
 ">
-</i>
+{!! bk_icon('crown-simple', 'tw-size-5') !!}
+</span>
 @endif

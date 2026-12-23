@@ -166,9 +166,7 @@
 						@lang('lang_v1.shipping_address'):
 					</strong>
 					<div id="shipping_address_div">
-						{{$walk_in_customer['supplier_business_name'] ?? ''}},<br>
-						{{$walk_in_customer['name'] ?? ''}},<br>
-						{{$walk_in_customer['shipping_address'] ?? ''}}
+						{!! implode(',<br>', array_map('e', array_filter([$walk_in_customer['supplier_business_name'] ?? '', $walk_in_customer['name'] ?? '', $walk_in_customer['shipping_address'] ?? '']))) !!}
 					</div>					
 					</small>
 				</div>

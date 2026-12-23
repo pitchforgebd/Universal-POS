@@ -154,20 +154,9 @@ class HomeController extends Controller
         $sells_chart_1 = new CommonChart;
 
         $sells_chart_1->labels($labels)
-                        ->options($this->__chartOptions(__(
-                            'home.total_sells',
-                            ['currency' => $currency->code]
-                            )));
+                        ->options($this->__chartOptions(count($all_locations), 7));
 
-        if (! empty($location_sells)) {
-            foreach ($location_sells as $location_sell) {
-                $sells_chart_1->dataset($location_sell['loc_label'], 'line', $location_sell['values']);
-            }
-        }
-
-        if (count($all_locations) > 1) {
-            $sells_chart_1->dataset(__('report.all_locations'), 'line', $all_sell_values);
-        }
+        $this->__addLocationSells($sells_chart_1, $location_sells);
 
         $labels = [];
         $values = [];
@@ -210,18 +199,8 @@ class HomeController extends Controller
 
         $sells_chart_2 = new CommonChart;
         $sells_chart_2->labels($labels)
-                    ->options($this->__chartOptions(__(
-                        'home.total_sells',
-                        ['currency' => $currency->code]
-                            )));
-        if (! empty($fy_sells_by_location_data)) {
-            foreach ($fy_sells_by_location_data as $location_sell) {
-                $sells_chart_2->dataset($location_sell['loc_label'], 'line', $location_sell['values']);
-            }
-        }
-        if (count($all_locations) > 1) {
-            $sells_chart_2->dataset(__('report.all_locations'), 'line', $values);
-        }
+                    ->options($this->__chartOptions(count($all_locations), 3));
+        $this->__addLocationSells($sells_chart_2, $fy_sells_by_location_data);
 
         //Get Dashboard widgets from module
         $module_widgets = $this->moduleUtil->getModuleData('dashboard_widget');
@@ -530,22 +509,43 @@ class HomeController extends Controller
         ];
     }
 
-    private function __chartOptions($title)
+    private function __chartOptions($location_count, $phone_label_step)
     {
         return [
-            'yAxis' => [
-                'title' => [
-                    'text' => $title,
-                ],
-            ],
-            'legend' => [
-                'align' => 'right',
-                'verticalAlign' => 'top',
-                'floating' => true,
-                'layout' => 'vertical',
-                'padding' => 20,
-            ],
+            'legend' => ['enabled' => $location_count > 1],
+            'xAxis' => ['labels' => ['autoRotation' => false]],
+            'yAxis' => ['reversedStacks' => true],
+            'plotOptions' => ['column' => ['stacking' => 'normal']],
+            // on a phone there is only room for some of the dates
+            'responsive' => ['rules' => [[
+                'condition' => ['maxWidth' => 560],
+                'chartOptions' => ['chart' => ['spacingRight' => 16], 'xAxis' => ['labels' => [
+                    'step' => $phone_label_step,
+                    'style' => ['whiteSpace' => 'nowrap', 'textOverflow' => 'none'],
+                ]]],
+            ]]],
         ];
+    }
+
+    /**
+     * One stacked series per location. Past six the rest are added up as "Others",
+     * so every location keeps a colour that can be told apart.
+     */
+    private function __addLocationSells($chart, array $location_sells)
+    {
+        $location_sells = array_values($location_sells);
+
+        if (count($location_sells) > 6) {
+            $rest = array_splice($location_sells, 5);
+            $location_sells[] = [
+                'loc_label' => __('report.others'),
+                'values' => array_map(fn (...$day) => array_sum($day), ...array_column($rest, 'values')),
+            ];
+        }
+
+        foreach ($location_sells as $location_sell) {
+            $chart->dataset($location_sell['loc_label'], 'column', $location_sell['values']);
+        }
     }
 
     public function getCalendar()

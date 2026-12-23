@@ -79,14 +79,7 @@ class AccountingController extends Controller
             $labels[] = $tmp;
         }
 
-        $colors = ['#E75E82', '#37A2EC', '#FACD56', '#5CA85C', '#605CA8',
-            '#2f7ed8', '#0d233a', '#8bbc21', '#910000', '#1aadce',
-            '#492970', '#f28f43', '#77a1e5', '#c42525', '#a6c96a', ];
-        $coa_overview_chart = new CommonChart;
-        $coa_overview_chart->labels($labels)
-                    ->options($this->__chartOptions())
-                    ->dataset(__('accounting::lang.current_balance'), 'pie', $values)
-                    ->color($colors);
+        $coa_overview_chart = CommonChart::barList($labels, __('accounting::lang.current_balance'), $values);
 
         $all_charts = [];
         foreach ($account_types as $k => $v) {
@@ -123,33 +116,13 @@ class AccountingController extends Controller
                 }
                 $values[] = $value;
             }
-            $chart = new CommonChart;
-            $chart->labels($labels)
-                ->options($this->__chartOptions())
-                 ->dataset(__('accounting::lang.current_balance'), 'pie', $values)
-                 ->color($colors);
+            $chart = CommonChart::barList($labels, __('accounting::lang.current_balance'), $values);
 
             $all_charts[$k] = $chart;
         }
 
         return view('accounting::accounting.dashboard')->with(compact('coa_overview_chart',
                 'all_charts', 'coa_overview', 'account_types', 'end_date', 'start_date'));
-    }
-
-    private function __chartOptions()
-    {
-        return [
-            'plotOptions' => [
-                'pie' => [
-                    'allowPointSelect' => true,
-                    'cursor' => 'pointer',
-                    'dataLabels' => [
-                        'enabled' => false,
-                    ],
-                    'showInLegend' => true,
-                ],
-            ],
-        ];
     }
 
     public function AccountsDropdown()

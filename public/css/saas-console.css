@@ -301,3 +301,7 @@ html:has(.lg) { background: #fff !important; }
 /* the console has a light sidebar, so the dark figure card needs its own light text */
 body.panel-saas .bk-kpi-hero .bk-kpi-hero-label { color: #c9d1e0; }
 body.panel-saas .bk-kpi-hero .bk-kpi-hero-range { color: #aeb8ca; }
+
+/* icons from bk_icon() are filled shapes on a 256 grid, not 24px outlines */
+.sc-btn svg[viewBox="0 0 256 256"],
+.sc-alert svg[viewBox="0 0 256 256"] { fill: currentColor; stroke: none; }

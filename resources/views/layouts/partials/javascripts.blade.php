@@ -23,27 +23,11 @@
 <![endif]-->
 
 <script src="{{ asset('js/vendor.js?v=' . $asset_v) }}"></script>
-{{-- Chart theme for every page: colors follow the panel accent (cobalt subscriber / teal SaaS). --}}
+{{-- Chart theme for every page (colours follow the panel accent) --}}
 <script type="text/javascript">
-    (function() {
-        if (!window.Highcharts || !document.body) { return; }
-        var css = getComputedStyle(document.body);
-        var accent = (css.getPropertyValue('--bk-accent') || '#1d4ed8').trim() || '#1d4ed8';
-        Highcharts.setOptions({
-            colors: [accent, '#0d9488', '#d97706', '#64748b', '#db2777', '#0891b2', '#7c3aed', '#65a30d'],
-            chart: { backgroundColor: 'transparent', style: { fontFamily: 'Figtree, "Segoe UI", system-ui, sans-serif' } },
-            credits: { enabled: false },
-            xAxis: { lineColor: 'rgba(15,23,42,0.12)', tickColor: 'rgba(15,23,42,0.12)', labels: { style: { color: '#64748b', fontSize: '11px' } } },
-            yAxis: { gridLineColor: 'rgba(15,23,42,0.06)', title: { style: { color: '#64748b', fontSize: '12px', fontWeight: '400' } }, labels: { style: { color: '#64748b', fontSize: '11px' } } },
-            legend: { itemStyle: { color: '#0f172a', fontWeight: '500', fontSize: '12px' } },
-            tooltip: { backgroundColor: '#0f172a', borderWidth: 0, borderRadius: 8, shadow: false, style: { color: '#ffffff', fontSize: '12px' } },
-            plotOptions: {
-                series: { lineWidth: 2, marker: { enabled: false, radius: 3, states: { hover: { enabled: true } } } },
-                pie: { borderColor: '#ffffff', borderWidth: 2 }
-            }
-        });
-    })();
+    BK_CHART_TEXT = {!! json_encode(['total' => __('sale.total'), 'empty' => __('lang_v1.chart_no_data')]) !!};
 </script>
+<script src="{{ asset('js/bk-charts.js?v=' . $asset_v . '-' . @filemtime(public_path('js/bk-charts.js'))) }}"></script>
 
 @if (file_exists(public_path('js/lang/' . session()->get('user.language', config('app.locale')) . '.js')))
     <script src="{{ asset('js/lang/' . session()->get('user.language', config('app.locale')) . '.js?v=' . $asset_v) }}">

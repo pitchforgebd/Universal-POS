@@ -49,7 +49,7 @@
                 <div class="bk-kpi-hero">
                     <div class="bk-kpi-hero-head">
                         <span class="bk-kpi-hero-icon" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17h-11v-14h-2" /><path d="M6 5l14 1l-1 7h-13" /></svg>
+                            {!! bk_icon('coins', '') !!}
                         </span>
                         <p class="bk-kpi-hero-label">{{ __('home.total_sell') }}</p>
                     </div>
@@ -115,12 +115,28 @@
                             <button type="button" class="bk-seg-btn is-active" role="tab" aria-selected="true" data-chart="1">{{ __('home.sells_last_30_days') }}</button>
                             <button type="button" class="bk-seg-btn" role="tab" aria-selected="false" data-chart="2">{{ __('home.sells_current_fy') }}</button>
                         </div>
+                        <button type="button" class="bk-chart-toggle" id="bk_chart_toggle" aria-pressed="false">
+                            <span class="is-graph">{!! bk_icon('table', '') !!} {{ __('lang_v1.chart_show_table') }}</span>
+                            <span class="is-table">{!! bk_icon('chart-bar', '') !!} {{ __('lang_v1.chart_show_graph') }}</span>
+                        </button>
                     </div>
                     <div class="bk-chart-pane" data-chart-pane="1">
+                        <dl class="bk-chart-stats">
+                            <div><dt>{{ __('sale.total') }}</dt><dd data-stat="total"></dd></div>
+                            <div><dt>{{ __('lang_v1.chart_daily_average') }}</dt><dd data-stat="average"></dd></div>
+                            <div><dt>{{ __('lang_v1.chart_best_day') }}</dt><dd data-stat="best"></dd></div>
+                        </dl>
                         <div class="bk-chart-box">{!! $sells_chart_1->container() !!}</div>
+                        <div class="bk-chart-table" data-head="{{ __('lang_v1.chart_date') }}"></div>
                     </div>
                     <div class="bk-chart-pane is-hidden" data-chart-pane="2">
+                        <dl class="bk-chart-stats">
+                            <div><dt>{{ __('sale.total') }}</dt><dd data-stat="total"></dd></div>
+                            <div><dt>{{ __('lang_v1.chart_monthly_average') }}</dt><dd data-stat="average"></dd></div>
+                            <div><dt>{{ __('lang_v1.chart_best_month') }}</dt><dd data-stat="best"></dd></div>
+                        </dl>
                         <div class="bk-chart-box">{!! $sells_chart_2->container() !!}</div>
+                        <div class="bk-chart-table" data-head="{{ __('lang_v1.chart_month') }}"></div>
                     </div>
                 </div>
             @endif
@@ -711,47 +727,12 @@
 @section('javascript')
     <script src="{{ asset('js/home.js?v=' . $asset_v) }}"></script>
     <script src="{{ asset('js/payment.js?v=' . $asset_v) }}"></script>
-    {{-- chart look: set before the charts are created on window load --}}
     <script type="text/javascript">
+        // the date under each column does not need its year
         if (window.Highcharts) {
-            Highcharts.setOptions({
-                colors: ['#1d4ed8', '#0d9488', '#d97706', '#64748b', '#db2777', '#0891b2'],
-                chart: {
-                    backgroundColor: 'transparent',
-                    style: { fontFamily: 'Figtree, "Segoe UI", system-ui, sans-serif' },
-                    spacing: [16, 8, 8, 8]
-                },
-                title: { text: null },
-                credits: { enabled: false },
-                xAxis: {
-                    lineColor: 'rgba(15,23,42,0.12)',
-                    tickColor: 'rgba(15,23,42,0.12)',
-                    labels: { style: { color: '#64748b', fontSize: '11px', fontFamily: '"JetBrains Mono", Consolas, monospace' } }
-                },
-                yAxis: {
-                    gridLineColor: 'rgba(15,23,42,0.06)',
-                    title: { style: { color: '#64748b', fontSize: '12px', fontWeight: '400' } },
-                    labels: { style: { color: '#64748b', fontSize: '11px', fontFamily: '"JetBrains Mono", Consolas, monospace' } }
-                },
-                legend: {
-                    itemStyle: { color: '#0f172a', fontWeight: '500', fontSize: '12px' },
-                    itemHoverStyle: { color: '#1d4ed8' }
-                },
-                tooltip: {
-                    backgroundColor: '#0f172a',
-                    borderWidth: 0,
-                    borderRadius: 8,
-                    shadow: false,
-                    style: { color: '#ffffff', fontSize: '12px' }
-                },
-                plotOptions: {
-                    series: {
-                        lineWidth: 2,
-                        marker: { enabled: false, radius: 3, states: { hover: { enabled: true } } },
-                        states: { hover: { lineWidth: 2 } }
-                    }
-                }
-            });
+            Highcharts.setOptions({ xAxis: { labels: { formatter: function() {
+                return String(this.value).replace(/ \d{4}$/, '').replace('-', ' ');
+            } } } });
         }
     </script>
     @includeIf('sales_order.common_js')
@@ -779,6 +760,50 @@
                     Highcharts.charts.forEach(function(c) { if (c) { c.reflow(); } });
                 }
             });
+
+            // figures above each graph and the same numbers as a table
+            $('#bk_chart_toggle').on('click', function() {
+                var on = !$chartCard.hasClass('show-table');
+                $chartCard.toggleClass('show-table', on);
+                $(this).attr('aria-pressed', on ? 'true' : 'false');
+            });
+            if (window.bkChartsReady) {
+                bkChartsReady(function(charts) {
+                    charts.forEach(function(chart) {
+                        var $pane = $(chart.renderTo).closest('.bk-chart-pane');
+                        if (!$pane.length) { return; }
+                        var labels = chart.xAxis[0].categories || [];
+                        var series = chart.series.map(function(s) { return { name: s.name, data: s.options.data }; });
+                        var totals = labels.map(function(l, i) {
+                            return series.reduce(function(sum, s) { return sum + (Number(s.data[i]) || 0); }, 0);
+                        });
+                        var sum = totals.reduce(function(a, b) { return a + b; }, 0);
+                        // months that have not started yet do not count in the average
+                        var passed = labels.filter(function(l) {
+                            return !/^[A-Za-z]{3}-\d{4}$/.test(l) || !moment(l, 'MMM-YYYY', 'en').isAfter(moment());
+                        }).length || 1;
+                        var max = Math.max.apply(null, totals.concat(0));
+                        var clean = function(l) { return String(l).replace('-', ' '); };
+                        $pane.find('[data-stat="total"]').text(bkChartAmount(sum, 'money'));
+                        $pane.find('[data-stat="average"]').text(bkChartAmount(Math.round(sum / passed), 'money'));
+                        $pane.find('[data-stat="best"]').text(max ? bkChartAmount(max, 'money') : '-')
+                            .append(max ? $('<small></small>').text(clean(labels[totals.indexOf(max)])) : '');
+
+                        var many = series.length > 1;
+                        var $box = $pane.find('.bk-chart-table');
+                        var $row = $('<tr></tr>').append($('<th></th>').text($box.data('head')));
+                        if (many) { series.forEach(function(s) { $row.append($('<th></th>').text(s.name)); }); }
+                        $row.append($('<th></th>').text(BK_CHART_TEXT.total));
+                        var $body = $('<tbody></tbody>');
+                        for (var i = passed - 1; i >= 0; i--) {
+                            var $tr = $('<tr></tr>').append($('<td></td>').text(clean(labels[i])));
+                            if (many) { series.forEach(function(s) { $tr.append($('<td></td>').text(bkChartAmount(Number(s.data[i]) || 0, 'money'))); }); }
+                            $body.append($tr.append($('<td></td>').text(bkChartAmount(totals[i], 'money'))));
+                        }
+                        $box.append($('<table></table>').append($('<thead></thead>').append($row), $body));
+                    });
+                });
+            }
 
             // list tabs, built from whatever panes this user is allowed to see
             var $attention = $('#bk_attention');

@@ -137,18 +137,7 @@ class DataController extends Controller
             Menu::modify(
                 'admin-sidebar-menu',
                 function ($menu) {
-                    $menu->url(action([\Modules\Superadmin\Http\Controllers\SuperadminController::class, 'index']), __('superadmin::lang.superadmin'), ['icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                    <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"></path>
-                    <path d="M6 21v-2a4 4 0 0 1 4 -4h2.5"></path>
-                    <path d="M19.001 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
-                    <path d="M19.001 15.5v1.5"></path>
-                    <path d="M19.001 21v1.5"></path>
-                    <path d="M22.032 17.25l-1.299 .75"></path>
-                    <path d="M17.27 20l-1.3 .75"></path>
-                    <path d="M15.97 17.25l1.3 .75"></path>
-                    <path d="M20.733 20l1.3 .75"></path>
-                  </svg>', 'style' => config('app.env') == 'demo' ? 'background-color: #12DDDC;color:white' : '', 'active' => request()->segment(1) == 'superadmin'])->order(1);
+                    $menu->url(action([\Modules\Superadmin\Http\Controllers\SuperadminController::class, 'index']), __('superadmin::lang.superadmin'), ['icon' => bk_icon('shield-check'), 'style' => config('app.env') == 'demo' ? 'background-color: #12DDDC;color:white' : '', 'active' => request()->segment(1) == 'superadmin'])->order(1);
                 }
             );
         }
@@ -159,7 +148,7 @@ class DataController extends Controller
                 $menu->url(
                     action([\Modules\Superadmin\Http\Controllers\SubscriptionController::class, 'index']),
                     __('superadmin::saas.my_subscription'),
-                    ['icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 5m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" /><path d="M3 10l18 0" /><path d="M7 15l.01 0" /><path d="M11 15l2 0" /></svg>',
+                    ['icon' => bk_icon('credit-card'),
                     'active' => request()->segment(1) == 'subscription']
                 )->order(88);
             });
@@ -168,7 +157,7 @@ class DataController extends Controller
         if (! auth()->user()->can('superadmin') && auth()->user()->user_type != 'user_customer') {
             Menu::modify('admin-sidebar-menu', function ($menu) {
                 $menu->url(url('support'), __('superadmin::saas.help'), [
-                    'icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M15 15l3.35 3.35" /><path d="M9 15l-3.35 3.35" /><path d="M5.65 5.65l3.35 3.35" /><path d="M18.35 5.65l-3.35 3.35" /></svg>',
+                    'icon' => bk_icon('lifebuoy'),
                     'active' => request()->segment(1) == 'support',
                 ])->order(89);
             });

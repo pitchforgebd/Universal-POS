@@ -124,9 +124,4 @@ $(document).ready(function() {
         tour.init();
         tour.restart();
     });
-
-    if ($('#start_tour').length > 0 && localStorage.getItem('upos_app_tour_shown') !== 'true') {
-        $('#start_tour').trigger('click');
-        localStorage.setItem('upos_app_tour_shown', 'true');
-    }
 });

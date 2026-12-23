@@ -3140,18 +3140,11 @@ $(document).on('change', '#discount_type_modal, #discount_type', function() {
 
 function update_shipping_address(data) {
     if ($('#shipping_address_div').length) {
-        var shipping_address = '';
-        if (data.supplier_business_name) {
-            shipping_address += data.supplier_business_name;
-        }
-        if (data.name) {
-            shipping_address += ',<br>' + data.name;
-        }
-        if (data.text) {
-            shipping_address += ',<br>' + data.text;
-        }
-        shipping_address += ',<br>' + data.shipping_address ;
-        $('#shipping_address_div').html(shipping_address);
+        var shipping_address = [data.supplier_business_name, data.name, data.text, data.shipping_address];
+        shipping_address = shipping_address.filter(function(part, i, all) {
+            return part && all.indexOf(part) === i;
+        });
+        $('#shipping_address_div').html(shipping_address.join(',<br>'));
     }
     if ($('#billing_address_div').length) {
         var address = [];
