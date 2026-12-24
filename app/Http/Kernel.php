@@ -38,6 +38,7 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             \App\Http\Middleware\SaasPanelGuard::class,
+            \App\Http\Middleware\CleanInput::class,
             \App\Http\Middleware\PasswordRules::class,
             \App\Http\Middleware\SafeUploads::class,
         ],
@@ -76,6 +77,7 @@ class Kernel extends HttpKernel
         'AdminSidebarMenu' => \App\Http\Middleware\AdminSidebarMenu::class,
         'superadmin' => \App\Http\Middleware\Superadmin::class,
         'CheckUserLogin' => \App\Http\Middleware\CheckUserLogin::class,
+        'scopes' => \Laravel\Passport\Http\Middleware\CheckScopes::class,
         'SaasPanelGuard' => \App\Http\Middleware\SaasPanelGuard::class,
     ];
 }

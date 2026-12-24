@@ -153,6 +153,7 @@ Route::middleware(['setData', 'auth', 'SetSessionData', 'language', 'timezone', 
     Route::get('/user/security', [\App\Http\Controllers\SecurityController::class, 'index'])->name('user.security');
     Route::post('/user/security/on', [\App\Http\Controllers\SecurityController::class, 'turnOn']);
     Route::post('/user/security/off', [\App\Http\Controllers\SecurityController::class, 'turnOff']);
+    Route::post('/user/security/revoke-tokens', [\App\Http\Controllers\SecurityController::class, 'revokeTokens']);
     Route::post('/user/security/logout-others', [\App\Http\Controllers\SecurityController::class, 'logoutOthers']);
     Route::post('/user/language', [UserController::class, 'setLanguage'])->name('user.setLanguage');
     Route::post('/user/update-password', [UserController::class, 'updatePassword'])->name('user.updatePassword');

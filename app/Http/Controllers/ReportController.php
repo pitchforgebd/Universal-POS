@@ -768,7 +768,7 @@ class ReportController extends Controller
 
                 $query->where('vld.location_id', $location_id);
 
-                $location_filter .= "AND transactions.location_id=$location_id";
+                $location_filter .= "AND transactions.location_id=".(int) $location_id;
             }
 
             $product_details = $query->select(
@@ -2302,7 +2302,7 @@ class ReportController extends Controller
                     //If filter by location then hide products not available in that location
                     ->ForLocation($location_id);
 
-                $location_filter = "LEFT JOIN transactions as t2 on pls.transaction_id=t2.id WHERE t2.location_id=$location_id AND ";
+                $location_filter = "LEFT JOIN transactions as t2 on pls.transaction_id=t2.id WHERE t2.location_id=".(int) $location_id." AND ";
             }
 
             if (! empty($request->input('category_id'))) {
@@ -2422,8 +2422,8 @@ class ReportController extends Controller
         $business_id = $request->session()->get('user.business_id');
         if ($request->ajax()) {
             $supplier_id = $request->get('supplier_id', null);
-            $contact_filter1 = ! empty($supplier_id) ? "AND t.contact_id=$supplier_id" : '';
-            $contact_filter2 = ! empty($supplier_id) ? "AND transactions.contact_id=$supplier_id" : '';
+            $contact_filter1 = ! empty($supplier_id) ? "AND t.contact_id=".(int) $supplier_id : '';
+            $contact_filter2 = ! empty($supplier_id) ? "AND transactions.contact_id=".(int) $supplier_id : '';
 
             $location_id = $request->get('location_id', null);
 
@@ -2546,8 +2546,8 @@ class ReportController extends Controller
         $payment_types = $this->transactionUtil->payment_types(null, true, $business_id);
         if ($request->ajax()) {
             $customer_id = $request->get('supplier_id', null);
-            $contact_filter1 = ! empty($customer_id) ? "AND t.contact_id=$customer_id" : '';
-            $contact_filter2 = ! empty($customer_id) ? "AND transactions.contact_id=$customer_id" : '';
+            $contact_filter1 = ! empty($customer_id) ? "AND t.contact_id=".(int) $customer_id : '';
+            $contact_filter2 = ! empty($customer_id) ? "AND transactions.contact_id=".(int) $customer_id : '';
 
             $location_id = $request->get('location_id', null);
             $parent_payment_query_part = empty($location_id) ? 'AND transaction_payments.parent_id IS NULL' : '';
@@ -3044,7 +3044,7 @@ class ReportController extends Controller
 
         $vld_str = '';
         if (! empty($location_id)) {
-            $vld_str = "AND vld.location_id=$location_id";
+            $vld_str = "AND vld.location_id=".(int) $location_id;
         }
 
         if ($request->ajax()) {
@@ -3430,7 +3430,7 @@ class ReportController extends Controller
 
         $vld_str = '';
         if (! empty($location_id)) {
-            $vld_str = "AND vld.location_id=$location_id";
+            $vld_str = "AND vld.location_id=".(int) $location_id;
         }
 
         if ($request->ajax()) {
@@ -3863,7 +3863,7 @@ class ReportController extends Controller
             $datatable->filterColumn(
                  'product',
                  function ($query, $keyword) {
-                     $query->whereRaw("IF(P.type='variable', CONCAT(P.name, ' - ', PV.name, ' - ', V.name, ' (', V.sub_sku, ')'), CONCAT(P.name, ' (', P.sku, ')')) LIKE '%{$keyword}%'");
+                     $query->whereRaw("IF(P.type='variable', CONCAT(P.name, ' - ', PV.name, ' - ', V.name, ' (', V.sub_sku, ')'), CONCAT(P.name, ' (', P.sku, ')')) LIKE ?", ["%{$keyword}%"]);
                  });
         }
         $raw_columns = ['gross_profit'];

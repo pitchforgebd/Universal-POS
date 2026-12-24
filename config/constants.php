@@ -40,6 +40,9 @@ return [
     // people who can open the SaaS console must log in with an authenticator app
     'require_two_factor_for_console' => env('REQUIRE_TWO_FACTOR_FOR_CONSOLE', true),
 
+    // other sites the pages may load scripts from, separated by spaces (e.g. a tracking service)
+    'csp_script_hosts' => env('CSP_SCRIPT_HOSTS', ''),
+
     'asset_version' => 77,
 
     'disable_purchase_in_other_currency' => true,

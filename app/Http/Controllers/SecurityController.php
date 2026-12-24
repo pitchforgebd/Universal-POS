@@ -7,6 +7,7 @@ use App\User;
 use App\Utils\TwoFactor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 /** A user's own login security: two-step login, other devices, recent logins. */
@@ -39,6 +40,7 @@ class SecurityController extends Controller
             'qr' => $secret ? (new \Milon\Barcode\DNS2D)->getBarcodeSVG(TwoFactor::url($user, $secret), 'QRCODE', 5, 5) : null,
             'codes' => session('two_factor_codes'),
             'left' => $on ? TwoFactor::recoveryLeft($user) : 0,
+            'tokens' => $this->liveTokens($user)->count(),
             'logs' => LoginLog::where('user_id', $user->id)->latest('id')->limit(15)->get(),
         ]);
     }
@@ -86,6 +88,24 @@ class SecurityController extends Controller
         Auth::setUser($user);
 
         return $this->back(1, __('user.others_logged_out'));
+    }
+
+    private function liveTokens($user)
+    {
+        return DB::table('oauth_access_tokens')->where('user_id', $user->id)->where('revoked', 0)->where(function ($q) {
+            // an expired token may still have a refresh token that works
+            $q->where('expires_at', '>', now())->orWhereExists(function ($r) {
+                $r->selectRaw('1')->from('oauth_refresh_tokens')->whereColumn('access_token_id', 'oauth_access_tokens.id')->where('revoked', 0)->where('expires_at', '>', now());
+            });
+        });
+    }
+
+    /** Cuts off every app that uses this person's account, without touching the password. */
+    public function revokeTokens(Request $request)
+    {
+        $request->user()->revokeApiTokens();
+
+        return $this->back(1, __('user.tokens_revoked'));
     }
 
     protected function back($success, $msg)

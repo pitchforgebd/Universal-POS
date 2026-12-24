@@ -82,6 +82,46 @@ class SalesTest extends TestCase
         $this->assertEquals($before, $this->stock->fresh()->qty_available);
     }
 
+    public function test_vat_on_a_sale_reaches_the_register()
+    {
+        $vat = \App\TaxRate::create(['business_id' => $this->user->business_id, 'name' => 'VAT 15%', 'amount' => 15, 'is_tax_group' => 0, 'created_by' => $this->user->id]);
+        $register = fn () => collect(app(\App\Utils\VatRegisterUtil::class)->setScope($this->user->business_id, now())->sales())->sum('vat');
+        $before = $register();
+        $this->sell([
+            'discount_amount' => '0', 'final_total' => 230,
+            'products' => [1 => ['product_type' => 'single', 'unit_price' => 100, 'line_discount_type' => 'fixed', 'line_discount_amount' => 0, 'item_tax' => 15, 'tax_id' => $vat->id, 'product_id' => $this->product->id, 'variation_id' => $this->variation->id, 'enable_stock' => 1, 'quantity' => 2, 'product_unit_id' => $this->product->unit_id, 'base_unit_multiplier' => 1, 'unit_price_inc_tax' => 115]],
+            'payment' => [['amount' => 230, 'method' => 'cash']],
+        ])->assertJson(['success' => 1]);
+
+        $sale = Transaction::where('type', 'sell')->latest('id')->first();
+        $this->assertEquals(230, $sale->final_total);
+        $line = $sale->sell_lines()->first();
+        $this->assertEquals(15, $line->item_tax);
+        $this->assertSame($vat->id, $line->tax_id);
+        $this->assertEqualsWithDelta($before + 30, $register(), 0.01);
+        $this->actingAs($this->user)->get('/reports/vat/register/6.2')->assertOk();
+    }
+
+    public function test_an_ended_plan_stops_sales()
+    {
+        $plans = \Modules\Superadmin\Entities\Subscription::where('business_id', $this->user->business_id);
+        $util = app(\App\Utils\ModuleUtil::class);
+        $this->assertTrue($util->isSubscribed($this->user->business_id));
+        $count = Transaction::where('type', 'sell')->count();
+
+        // inside the grace days the shop can still sell, afterwards not
+        \App\System::updateOrCreate(['key' => 'grace_days'], ['value' => 3]);
+        (clone $plans)->update(['is_trial' => 0, 'end_date' => now()->subDays(2)]);
+        $this->assertTrue($util->isSubscribed($this->user->business_id));
+        (clone $plans)->update(['end_date' => now()->subDays(4)]);
+        $this->assertFalse($util->isSubscribed($this->user->business_id));
+        $this->sell();
+        $this->assertSame($count, Transaction::where('type', 'sell')->count());
+
+        (clone $plans)->update(['end_date' => now()->addMonth()]);
+        $this->sell()->assertJson(['success' => 1]);
+    }
+
     public function test_purchase_adds_stock()
     {
         $before = (float) $this->stock->qty_available;

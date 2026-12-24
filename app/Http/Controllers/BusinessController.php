@@ -143,7 +143,7 @@ class BusinessController extends Controller
                     'email' => 'sometimes|nullable|email|unique:users|max:255'.(config('constants.do_not_allow_disposable_email') ? '|indisposable' : ''),
                     'first_name' => 'required|max:255',
                     'username' => 'required|min:4|max:255|unique:users',
-                    'password' => 'required|min:4|max:255',
+                    'password' => 'required|min:8|max:255',
                     'fy_start_month' => 'required',
                     'accounting_method' => 'required',
                 ],

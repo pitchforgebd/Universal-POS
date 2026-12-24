@@ -55,6 +55,16 @@
         </form>
     @endcomponent
 
+    @component('components.widget', ['title' => __('user.api_tokens')])
+        <p>@lang('user.api_tokens_help', ['count' => $tokens])</p>
+        @if ($tokens)
+            <form method="post" action="{{ url('user/security/revoke-tokens') }}">
+                @csrf
+                <button class="tw-dw-btn tw-dw-btn-outline tw-dw-btn-error tw-dw-btn-sm">@lang('user.revoke_tokens')</button>
+            </form>
+        @endif
+    @endcomponent
+
     @component('components.widget', ['title' => __('user.recent_logins')])
         <div class="table-responsive">
             <table class="table">

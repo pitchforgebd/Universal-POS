@@ -65,4 +65,8 @@ return [
     'login_wrong_password' => 'ভুল পাসওয়ার্ড',
     'login_wrong_code' => 'ভুল কোড',
     'login_locked' => 'অনেকবার চেষ্টা',
+    'api_tokens' => 'সংযুক্ত অ্যাপ',
+    'api_tokens_help' => 'আপনার অ্যাকাউন্ট ব্যবহার করতে পারে এমন অ্যাপ: :count',
+    'revoke_tokens' => 'সব অ্যাপ বিচ্ছিন্ন করুন',
+    'tokens_revoked' => 'সব অ্যাপ বিচ্ছিন্ন হয়েছে।',
 ];

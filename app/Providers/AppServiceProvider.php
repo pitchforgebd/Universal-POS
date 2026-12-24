@@ -33,6 +33,7 @@ class AppServiceProvider extends ServiceProvider
         set_time_limit(0);
 
         \App\Scopes\ShopScope::register();
+        \App\Utils\SafeText::register();
 
         if (config('app.debug')) {
             error_reporting(E_ALL & ~E_USER_DEPRECATED);

@@ -7,17 +7,20 @@ use Closure;
 /**
  * Tells the browser what a page of this application may never do.
  *
- * Scripts are not restricted yet: the pages still carry inline scripts, which a strict
- * script-src would stop.
+ * Scripts load only from here and from the services listed below. Inline scripts are still
+ * allowed because the pages are full of them; that ends with the new frontend.
  */
 class SecurityHeaders
 {
+    /** Maps, captcha, live notifications and the payment pages. More: CSP_SCRIPT_HOSTS in .env */
+    const SCRIPT_HOSTS = 'https://maps.googleapis.com https://maps.gstatic.com https://www.google.com https://www.gstatic.com https://cdnjs.cloudflare.com https://*.pusher.com https://checkout.stripe.com https://js.stripe.com https://checkout.razorpay.com https://checkout.flutterwave.com https://www.paypal.com https://www.paypalobjects.com';
+
     public function handle($request, Closure $next)
     {
         $response = $next($request);
 
         $headers = [
-            'Content-Security-Policy' => "base-uri 'self'; object-src 'none'; frame-ancestors 'self'",
+            'Content-Security-Policy' => "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: ".trim(self::SCRIPT_HOSTS.' '.config('constants.csp_script_hosts')),
             'X-Content-Type-Options' => 'nosniff',
             'Referrer-Policy' => 'strict-origin-when-cross-origin',
             'Permissions-Policy' => 'camera=(self), geolocation=(self), microphone=(), payment=(self)',

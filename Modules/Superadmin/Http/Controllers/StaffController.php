@@ -106,7 +106,7 @@ class StaffController extends Controller
         return $request->validate([
             'name' => 'required|string|max:191',
             'username' => ['required', 'string', 'min:4', 'max:50', 'regex:/^[A-Za-z0-9._@-]+$/', 'not_in:'.implode(',', SaasAccess::ownerUsernames()), Rule::unique('users', 'username')->ignore($user_id)],
-            'password' => [$user_id ? 'nullable' : 'required', 'string', 'min:6', 'max:100'],
+            'password' => [$user_id ? 'nullable' : 'required', 'string', 'min:8', 'max:100'],
             'mobile' => ['nullable', 'string', 'max:20', 'regex:/^[0-9০-৯+\-\s]{6,20}$/u'],
             'language' => ['required', Rule::in(array_keys(config('constants.langs')))],
             'permissions' => 'nullable|array',

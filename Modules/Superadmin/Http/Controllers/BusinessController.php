@@ -282,7 +282,7 @@ class BusinessController extends BaseController
         }
 
         $data = $request->validate($this->shopRules() + [
-            'password' => 'required|string|min:6|max:100',
+            'password' => 'required|string|min:8|max:100',
         ] + $this->planRules($request), $this->shopMessages());
 
         // two shops added in the same second block each other in the database, so they take turns

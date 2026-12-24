@@ -72,4 +72,8 @@ return [
     'login_wrong_password' => 'Wrong password',
     'login_wrong_code' => 'Wrong code',
     'login_locked' => 'Too many tries',
+    'api_tokens' => 'Connected apps',
+    'api_tokens_help' => 'Apps that can use your account now: :count',
+    'revoke_tokens' => 'Disconnect all apps',
+    'tokens_revoked' => 'All apps are disconnected.',
 ];

@@ -45,11 +45,16 @@ class User extends Authenticatable
         });
         static::updated(function ($user) {
             if ($user->wasChanged('password')) {
-                $tokens = DB::table('oauth_access_tokens')->where('user_id', $user->id);
-                DB::table('oauth_refresh_tokens')->whereIn('access_token_id', (clone $tokens)->pluck('id'))->update(['revoked' => true]);
-                $tokens->update(['revoked' => true]);
+                $user->revokeApiTokens();
             }
         });
+    }
+
+    public function revokeApiTokens()
+    {
+        $tokens = DB::table('oauth_access_tokens')->where('user_id', $this->id);
+        DB::table('oauth_refresh_tokens')->whereIn('access_token_id', (clone $tokens)->pluck('id'))->update(['revoked' => true]);
+        $tokens->update(['revoked' => true]);
     }
 
     // change api guard to web

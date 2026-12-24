@@ -4024,6 +4024,9 @@ class TransactionUtil extends Util
      */
     public function getOpeningClosingStock($business_id, $date, $location_id, $is_opening = false, $by_sale_price = false, $filters = [], $permitted_locations = null)
     {
+        // goes into raw SQL below, so it must be a date and nothing else
+        $date = empty($date) ? '' : \Carbon::parse($date)->format('Y-m-d');
+
         $query = PurchaseLine::join(
             'transactions as purchase',
             'purchase_lines.transaction_id',
