@@ -6,6 +6,12 @@ if (file_exists(base_path('custom_views'))) {
     $include[] = base_path('custom_views');
 }
 
+// A backup holds the whole database and .env. The "local" disk is public/uploads, which anyone can open.
+$disk = env('BACKUP_DISK', 'private');
+if (in_array($disk, ['local', 'public'], true)) {
+    $disk = 'private';
+}
+
 return [
 
     'backup' => [
@@ -120,7 +126,7 @@ return [
              * The disk names on which the backups will be stored.
              */
             'disks' => [
-                env('BACKUP_DISK', 'local'),
+                $disk,
             ],
         ],
 
@@ -215,7 +221,7 @@ return [
     'monitor_backups' => [
         [
             'name' => env('APP_NAME', 'laravel-backup'),
-            'disks' => env('BACKUP_DISK', 'local'),
+            'disks' => [$disk],
             'health_checks' => [
                 \Spatie\Backup\Tasks\Monitor\HealthChecks\MaximumAgeInDays::class => 1,
                 \Spatie\Backup\Tasks\Monitor\HealthChecks\MaximumStorageInMegabytes::class => 5000,

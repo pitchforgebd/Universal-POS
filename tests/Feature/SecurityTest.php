@@ -209,6 +209,13 @@ class SecurityTest extends TestCase
 
     // ---- uploads
 
+    public function test_backups_are_not_kept_in_a_public_folder()
+    {
+        foreach (config('backup.backup.destination.disks') as $disk) {
+            $this->assertStringNotContainsString(str_replace('\\', '/', public_path()), str_replace('\\', '/', (string) config("filesystems.disks.$disk.root")));
+        }
+    }
+
     public function test_code_cannot_be_uploaded()
     {
         $user = $this->shopAdmin();

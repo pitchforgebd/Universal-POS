@@ -83,6 +83,12 @@ while read -r f; do rm -f -- "$f"; done < "$HERE/deleted.txt"
 rm -rf vendor.old; mv vendor vendor.old; mv vendor.new vendor
 refresh
 art migrate --force
+# old backups were kept where anyone could open them
+if ls public/uploads/UltimatePOS/*.zip >/dev/null 2>&1; then
+  for d in storage/app/private storage/app/private/UltimatePOS; do [ -d $d ] || { mkdir $d; chown --reference=storage/app $d; chmod --reference=storage/app $d; }; done
+  mv public/uploads/UltimatePOS/*.zip storage/app/private/UltimatePOS/
+  echo "Old backups moved out of the public folder."
+fi
 [ -f storage/oauth-private.key ] || art passport:keys
 art up
 code=000

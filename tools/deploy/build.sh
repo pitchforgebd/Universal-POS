@@ -29,10 +29,13 @@ done
 sort -u -o "$W/expected.txt" "$W/expected.txt"
 git archive HEAD --format=tar -- $(cat "$W/changed.txt") | tar xf - -C "$W/new"
 # packages without the development tools, built apart from the working copy
+# VENDOR_TGZ=file takes them from an earlier package with the same composer.lock
+if [ -n "${VENDOR_TGZ:-}" ]; then cp "$VENDOR_TGZ" "$W/vendor.tgz"; else
 mkdir "$W/build"
 git archive HEAD --format=tar | tar xf - -C "$W/build"
 (cd "$W/build"; $PHP -d extension=sodium -d memory_limit=-1 "$COMPOSER_PHAR" install --no-dev --no-scripts --no-interaction --no-progress --quiet)
 tar -czf "$W/vendor.tgz" --exclude=.git -C "$W/build" vendor
+fi
 rm -rf "$W/build" "$W/paths" "$W/tree" "$W/old" "$W/had"
 cp tools/deploy/deploy.sh "$W/"
 git rev-parse HEAD > "$W/version.txt"
