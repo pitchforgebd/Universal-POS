@@ -122,6 +122,10 @@
                     {{ @format_date('now') }}
                 </button>
 
+                @if (empty($is_saas_panel))
+                    @include('layouts.partials.language_toggle')
+                @endif
+
                 @include('layouts.partials.header-notifications')
 
 

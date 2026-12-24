@@ -54,6 +54,25 @@ class UserController extends Controller
     }
 
     /**
+     * Switches the panel between Bangla and English (the button in the header).
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function setLanguage(Request $request)
+    {
+        $language = $request->validate(['language' => 'required|in:bn,en'])['language'];
+
+        // Support looking at a shop through "Sign in as user" must not change
+        // the language the shop's own user has chosen.
+        if (empty(session('previous_user_id'))) {
+            User::where('id', auth()->id())->update(['language' => $language]);
+        }
+        $request->session()->put('user.language', $language);
+
+        return redirect()->back(302, [], route('home'));
+    }
+
+    /**
      * updates user profile
      *
      * @return \Illuminate\Http\Response

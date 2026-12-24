@@ -20,4 +20,5 @@ return [
     'total_sell' => 'মোট বিক্রয়',
     'total_sells' => 'মোট বিক্রয় (:currency)',
     'welcome_message' => 'স্বাগতম :name, 👋',
+    'shortcuts' => 'শর্টকাট',
 ];

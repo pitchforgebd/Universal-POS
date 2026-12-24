@@ -39,6 +39,8 @@
             @endif
         </div>
 
+        @include('home.shortcuts')
+
         @if (Module::has('Superadmin'))
             @includeIf('superadmin::support.setup_guide')
         @endif

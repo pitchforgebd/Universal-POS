@@ -2699,3 +2699,58 @@ svg.bk-ico { display: inline-block; width: 18px; height: 18px; vertical-align: -
     .bk-chart-stats { gap: 12px 28px; }
     .bk-chart-stats dd { font-size: 18px; }
 }
+
+/* ------------------------------------------------- dashboard shortcuts */
+.bk-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; }
+.bk-shortcut {
+    display: flex;
+    flex: 1 1 124px;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    max-width: 220px;
+    padding: 14px 8px 12px;
+    background: var(--bk-card);
+    border-radius: var(--bk-r-card);
+    box-shadow: 0 0 0 1px var(--bk-line), var(--bk-shadow-sm);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    text-align: center;
+    color: var(--bk-text);
+    transition: background-color 150ms var(--bk-ease);
+}
+.bk-shortcut svg { width: 26px; height: 26px; color: var(--bk-accent); }
+.bk-shortcut:hover, .bk-shortcut:focus { background: var(--bk-accent-tint); color: var(--bk-accent-ink); }
+.bk-shortcut:focus-visible { outline: none; box-shadow: 0 0 0 1px var(--bk-line), 0 0 0 3px var(--bk-accent-ring); }
+@media (max-width: 640px) {
+    .bk-shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .bk-shortcut { max-width: none; padding: 12px 4px 10px; font-size: 12px; line-height: 16px; }
+}
+
+/* ---------------------------------------------- Bangla / English switch */
+.bk-lang-form { display: inline-flex; margin: 0; }
+.bk-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 36px;
+    padding: 3px;
+    border: 0;
+    border-radius: var(--bk-r);
+    background: var(--bk-raised);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--bk-text-2);
+}
+.bk-lang span { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 30px; padding: 0 6px; border-radius: 6px; }
+.bk-lang .is-on { background: var(--bk-card); color: var(--bk-text); box-shadow: 0 0 0 1px var(--bk-line), var(--bk-shadow-sm); }
+.bk-lang:hover span:not(.is-on) { color: var(--bk-text); }
+.bk-lang:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--bk-accent-ring); }
+/* phones: show only the language it switches to, and keep the header on one line */
+@media (max-width: 480px) {
+    .bk-lang { background: var(--bk-card); box-shadow: inset 0 0 0 1px var(--bk-line-strong); padding: 0; }
+    .bk-lang .is-on { display: none; }
+    .theme-header-bg > div { padding-left: 12px; padding-right: 12px; }
+    .theme-header-bg > div > div, .theme-header-bg > div > div > div { gap: 4px; }
+}
