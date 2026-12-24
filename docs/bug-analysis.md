@@ -52,13 +52,12 @@ Ekhon porjonto shudhu local-e chalanor jonno `.env` er `APP_URL`, `APP_ENV`, `AP
   - [ ] 6.1 Quotation / packing list PDF view nai — feature bondho rakha hoyeche, view banano hoy nai
   - [x] 6.2 Optional parameter required er age
   - [x] 6.3 Installer PHP version check
-  - [ ] 6.4 Envato purchase code — apnar asol code lagbe
+  - [x] 6.4 Envato purchase code — main app theke system tai bad (2026-12-24)
   - [x] 6.5 `custom_views` folder nai (notun pawa)
 
 ## Shob phase er por baki kaj
 
 - **6.1:** Quotation / packing list PDF feature lagle 2 ta view file banate hobe.
-- **6.4:** `.env` e asol Envato purchase code bosate hobe.
 - **1.5:** Sotti email pathate SMTP details (jemon Gmail app password) bosate hobe.
 - **3.3:** `GET /myfatoorah/process` (vendor package er route) — MyFatoorah byabohar na korle kichu korar dorkar nai.
 - **Live e deploy korle:** `APP_DEBUG="false"`, `APP_ENV="live"`, ar `APP_URL` e asol domain din.
@@ -444,7 +443,7 @@ Major ar minor alada kore check kora, tai PHP 8.0 (minor 0) fail kore, ar 9.0 o 
 
 **Fix:** Asol purchase code din.
 
-**Baki.** Code ta apnar Envato account e ache, ami bosate pari na.
+**2026-12-24:** Main app er web installer ar purchase code er code muche deya hoyeche. License form ekhon shudhu module install er jonno ache. Version update korte: `php artisan migrate --force`.
 
 ### 6.5 `custom_views` folder nai (notun pawa)
 

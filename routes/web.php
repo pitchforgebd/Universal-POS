@@ -72,8 +72,6 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-include_once 'install_r.php';
-
 Route::middleware(['setData'])->group(function () {
     // The domain opens the login page; someone already logged in goes on to their own panel.
     Route::get('/', function () {

@@ -19,5 +19,4 @@ return [
     'app_version' => '7.3',
     'lic1' => 'aHR0cHM6Ly9sLnVsdGltYXRlZm9zdGVycy5jb20vYXBpL3R5cGVfMQ==',
     'pid' => 1,
-    'envato_purchase_code' => env('ENVATO_PURCHASE_CODE', 0),
 ];

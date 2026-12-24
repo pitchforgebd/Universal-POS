@@ -40,8 +40,6 @@ class SaasPanelGuard
         'log-viewer',
         'log-viewer/*',
         // module installers / updaters
-        'install',
-        'install/*',
         '*/install',
         '*/install/*',
         // account
