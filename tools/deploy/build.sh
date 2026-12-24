@@ -1,12 +1,12 @@
 #!/bin/bash
 # Makes a deploy package: bash tools/deploy/build.sh OUT_DIR LIVE_COMMIT [OLDER_LIVE_COMMIT...]
 # LIVE_COMMIT is what the server runs now. Give several if you are not sure which one it is.
-# Needs PHP and composer on the PATH (or in $PHP and $COMPOSER).
+# Needs PHP and composer on the PATH (or in $PHP and $COMPOSER_PHAR).
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 OUT=$1; shift
 [ -z "$(git status --porcelain)" ] || { echo "Commit your changes first."; exit 1; }
-PHP=${PHP:-php}; COMPOSER=${COMPOSER:-composer}
+PHP=${PHP:-php}; COMPOSER_PHAR=${COMPOSER_PHAR:-$(command -v composer)}
 W=$OUT/universalpos-deploy
 [ ! -e "$W" ] || { echo "$W exists already"; exit 1; }
 mkdir -p "$W/new"
@@ -31,7 +31,7 @@ git archive HEAD --format=tar -- $(cat "$W/changed.txt") | tar xf - -C "$W/new"
 # packages without the development tools, built apart from the working copy
 mkdir "$W/build"
 git archive HEAD --format=tar | tar xf - -C "$W/build"
-(cd "$W/build"; $PHP -d extension=sodium -d memory_limit=-1 "$COMPOSER" install --no-dev --no-scripts --no-interaction --no-progress --quiet)
+(cd "$W/build"; $PHP -d extension=sodium -d memory_limit=-1 "$COMPOSER_PHAR" install --no-dev --no-scripts --no-interaction --no-progress --quiet)
 tar -czf "$W/vendor.tgz" --exclude=.git -C "$W/build" vendor
 rm -rf "$W/build" "$W/paths" "$W/tree" "$W/old" "$W/had"
 cp tools/deploy/deploy.sh "$W/"
