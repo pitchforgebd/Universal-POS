@@ -2,7 +2,7 @@
 # Updates the live Universal POS. Run as root, from the unpacked package. Touches no other site.
 #   bash deploy.sh check   only looks, changes nothing
 #   bash deploy.sh         backs up, updates, and puts everything back if something fails
-set -euo pipefail
+set -Eeuo pipefail # E: the undo below must also run when a step inside a function fails
 APP=${APP:-/var/www/universalpos.softwarelumensofttech.xyz}
 URL=${URL:-https://universalpos.softwarelumensofttech.xyz}
 BACKUPS=${BACKUPS:-/root/backups}
@@ -47,9 +47,11 @@ refresh() {
   podman restart universalpos >/dev/null
   sleep 5
 }
+exec 3>&1 # the failing step may have its output switched off
 undo() {
   trap - ERR
   set +e
+  exec 1>&3
   echo "FAILED: putting the old version back"
   while read -r f; do grep -qxF "$f" "$B/had.txt" || rm -f -- "$f"; done < "$HERE/changed.txt"
   tar -xzpf "$B/code-before.tgz" -C "$APP"
