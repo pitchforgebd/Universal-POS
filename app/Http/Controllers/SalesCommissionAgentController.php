@@ -125,7 +125,7 @@ class SalesCommissionAgentController extends Controller
             abort(403, 'Unauthorized action.');
         }
 
-        $user = User::findOrFail($id);
+        $user = User::where('business_id', request()->session()->get('user.business_id'))->where('is_cmmsn_agnt', 1)->findOrFail($id);
 
         return view('sales_commission_agent.edit')
                     ->with(compact('user'));

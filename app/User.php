@@ -32,8 +32,25 @@ class User extends Authenticatable
      * @var array
      */
     protected $hidden = [
-        'password', 'remember_token',
+        'password', 'remember_token', 'two_factor_secret', 'two_factor_recovery', 'two_factor_last',
     ];
+
+    /** A new password ends remembered logins and API tokens; AuthenticateSession ends open sessions. */
+    protected static function booted()
+    {
+        static::updating(function ($user) {
+            if ($user->isDirty('password')) {
+                $user->setRememberToken(\Illuminate\Support\Str::random(60));
+            }
+        });
+        static::updated(function ($user) {
+            if ($user->wasChanged('password')) {
+                $tokens = DB::table('oauth_access_tokens')->where('user_id', $user->id);
+                DB::table('oauth_refresh_tokens')->whereIn('access_token_id', (clone $tokens)->pluck('id'))->update(['revoked' => true]);
+                $tokens->update(['revoked' => true]);
+            }
+        });
+    }
 
     // change api guard to web
     protected $guard_name = 'web';

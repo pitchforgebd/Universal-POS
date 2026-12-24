@@ -17,6 +17,7 @@ npm-debug.log
 # customer uploads and backups
 /public/uploads/*
 !/public/uploads/index.html
+!/public/uploads/.htaccess
 
 # secrets, database dumps, archives
 .env.*

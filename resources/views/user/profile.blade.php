@@ -14,6 +14,9 @@
 
 <!-- Main content -->
 <section class="content">
+@if (empty(session('previous_user_id')))
+    <p><a href="{{ url('user/security') }}" class="tw-dw-btn tw-dw-btn-outline tw-dw-btn-primary tw-dw-btn-sm">{!! bk_icon('shield-check') !!} @lang('user.security_open')</a></p>
+@endif
 {!! Form::open(['url' => action([\App\Http\Controllers\UserController::class, 'updatePassword']), 'method' => 'post', 'id' => 'edit_password_form',
             'class' => 'form-horizontal' ]) !!}
 <div class="row">

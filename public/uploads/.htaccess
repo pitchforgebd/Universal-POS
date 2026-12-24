@@ -1,0 +1,5 @@
+# Nothing in this folder may ever run as code.
+<FilesMatch "(?i)\.(php[0-9]*|phtml|pht|phar|phps|cgi|pl|py|sh|html?|svg)(\.|$)">
+    Require all denied
+</FilesMatch>
+Options -Indexes -ExecCGI

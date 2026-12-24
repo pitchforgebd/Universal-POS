@@ -37,6 +37,9 @@ return [
     'document_size_limit' => '5000000', //in Bytes,
     'image_size_limit' => '5000000', //in Bytes
 
+    // people who can open the SaaS console must log in with an authenticator app
+    'require_two_factor_for_console' => env('REQUIRE_TWO_FACTOR_FOR_CONSOLE', true),
+
     'asset_version' => 77,
 
     'disable_purchase_in_other_currency' => true,

@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Utils\SaasAccess;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rules\Password;
+use Laravel\Passport\Passport;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -25,6 +27,17 @@ class AuthServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->registerPolicies();
+
+        // checked by the PasswordRules middleware and the password reset form
+        Password::defaults(fn () => Password::min(8)->letters()->numbers());
+
+        // API tokens. Without these lines a token would stay valid for a year.
+        Passport::tokensExpireIn(now()->addHour());
+        Passport::refreshTokensExpireIn(now()->addDays(14));
+        Passport::personalAccessTokensExpireIn(now()->addDays(90));
+        Passport::tokensCan([
+            'profile' => 'See who you are',
+        ]);
 
         Gate::before(function ($user, $ability) {
             if (in_array($ability, ['backup', 'manage_modules'])) {

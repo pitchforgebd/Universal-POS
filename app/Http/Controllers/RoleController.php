@@ -246,7 +246,7 @@ class RoleController extends Controller
                         ->where('business_id', $business_id)
                         ->count();
             if ($count == 0) {
-                $role = Role::findOrFail($id);
+                $role = Role::where('business_id', $business_id)->findOrFail($id);
 
                 if (! $role->is_default || $role->name == 'Cashier#'.$business_id) {
                     if ($role->name == 'Cashier#'.$business_id) {

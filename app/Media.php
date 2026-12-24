@@ -140,7 +140,11 @@ class Media extends Model
     {
         $file_name = null;
         if ($file->getSize() <= config('constants.document_size_limit')) {
-            $new_file_name = time().'_'.mt_rand().'_'.$file->getClientOriginalName();
+            if (! \App\Http\Middleware\SafeUploads::isSafe($file)) {
+                return null;
+            }
+            // letters of any language, digits, dot, dash and underscore; the rest becomes a dash
+            $new_file_name = time().'_'.mt_rand().'_'.preg_replace('/[^\pL\pM\pN._-]+/u', '-', $file->getClientOriginalName());
             if ($file->storeAs('/media', $new_file_name)) {
                 $file_name = $new_file_name;
             }

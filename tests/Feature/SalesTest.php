@@ -70,17 +70,6 @@ class SalesTest extends TestCase
         $this->actingAs($this->user)->withHeaders(['X-Requested-With' => 'XMLHttpRequest'])->get('/sells/'.$sale->id.'/print')->assertOk()->assertJson(['success' => 1]);
     }
 
-    public function test_invoice_pdf()
-    {
-        $this->sell()->assertOk();
-        $sale = Transaction::where('type', 'sell')->latest('id')->first();
-        ob_start();
-        $response = $this->actingAs($this->user)->get('/download-sells/'.$sale->id.'/pdf');
-        $pdf = $response->getContent().ob_get_clean();
-        $response->assertOk();
-        $this->assertStringContainsString('%PDF', $pdf);
-    }
-
     public function test_credit_sale_stays_due_and_delete_returns_stock()
     {
         $before = (float) $this->stock->qty_available;

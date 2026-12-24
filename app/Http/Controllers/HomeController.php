@@ -600,7 +600,7 @@ class HomeController extends Controller
 
     public function showNotification($id)
     {
-        $notification = DatabaseNotification::find($id);
+        $notification = auth()->user()->notifications()->findOrFail($id);
 
         $data = $notification->data;
 
@@ -622,6 +622,11 @@ class HomeController extends Controller
                 $model_media_type = $request->input('model_media_type');
 
                 DB::beginTransaction();
+
+                // the class name comes from the browser: only this application's own records
+                if (! in_array(ltrim((string) $model, '\\'), \App\Scopes\ShopScope::OWNED, true)) {
+                    throw new Exception('Unknown model type');
+                }
 
                 //find model to which medias are to be attached
                 $model_to_be_attached = $model::where('business_id', $business_id)

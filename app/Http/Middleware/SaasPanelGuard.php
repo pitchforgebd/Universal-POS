@@ -46,6 +46,8 @@ class SaasPanelGuard
         'user/profile',
         'user/update',
         'user/update-password',
+        'user/security',
+        'user/security/*',
         'sign-in-as-user/*',
         'show-notification/*',
         'support/image/*',
@@ -89,6 +91,11 @@ class SaasPanelGuard
             if (! $staff) {
                 return $this->isLockedSale($request, $user) ? ModuleUtil::expiredResponse() : $next($request);
             }
+        }
+
+        // console logins need the second step; nothing else opens until it is set up
+        if (\App\Utils\TwoFactor::isRequired($user) && ! \App\Utils\TwoFactor::isOn($user) && ! $request->is('user/security', 'user/security/*', 'logout')) {
+            return $request->ajax() || $request->wantsJson() ? abort(403, __('user.two_factor_required')) : redirect('user/security');
         }
 
         // background calls (widgets, notifications, datatables) are left alone

@@ -987,4 +987,5 @@ return [
     'chart_best_month' => 'সেরা মাস',
     'chart_date' => 'তারিখ',
     'chart_month' => 'মাস',
+    'file_type_not_allowed' => 'এই ধরনের ফাইল দেওয়া যাবে না।',
 ];

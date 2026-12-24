@@ -23,6 +23,11 @@ class Kernel extends ConsoleKernel
             \Illuminate\Support\Facades\Cache::forever('scheduler_last_run', now()->toDateTimeString());
         })->everyMinute()->name('scheduler-heartbeat');
 
+        $schedule->command('passport:purge')->dailyAt('03:10');
+        $schedule->call(function () {
+            \App\LoginLog::where('created_at', '<', now()->subDays(\App\LoginLog::KEEP_DAYS))->delete();
+        })->dailyAt('03:20')->name('prune-login-logs');
+
         // 'live' is this app's original name for production; 'production' is Laravel's standard one
         if (in_array($env, ['live', 'production'])) {
             //Scheduling backup, specify the time when the backup will get cleaned & time when it will run.

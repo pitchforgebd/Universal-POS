@@ -340,7 +340,7 @@ class ManageUserController extends Controller
                     $user->removeRole($user_role->name);
                 }
 
-                $role = Role::findOrFail($role_id);
+                $role = Role::where('business_id', $business_id)->findOrFail($role_id);
                 $user->assignRole($role->name);
             }
 

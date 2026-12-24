@@ -84,6 +84,12 @@ Route::middleware(['setData'])->group(function () {
      */
     Auth::routes(['register' => false]);
 
+    // second step of the login, for people who use an authenticator app
+    Route::middleware('guest')->group(function () {
+        Route::get('/login/code', [\App\Http\Controllers\Auth\LoginController::class, 'showCodeForm'])->name('login.code');
+        Route::post('/login/code', [\App\Http\Controllers\Auth\LoginController::class, 'checkCode']);
+    });
+
     /*
      * Public registration entry point, kept at /register so old links of the
      * form /register?package=ID keep working. The query string is
@@ -99,8 +105,11 @@ Route::middleware(['setData'])->group(function () {
         Route::post('/business/register', [BusinessController::class, 'postRegister'])->name('business.postRegister');
     });
 
-    Route::post('/business/register/check-username', [BusinessController::class, 'postCheckUsername'])->name('business.postCheckUsername');
-    Route::post('/business/register/check-email', [BusinessController::class, 'postCheckEmail'])->name('business.postCheckEmail');
+    // slowed down, so the forms cannot be used to list who has an account
+    Route::middleware('throttle:60,1')->group(function () {
+        Route::post('/business/register/check-username', [BusinessController::class, 'postCheckUsername'])->name('business.postCheckUsername');
+        Route::post('/business/register/check-email', [BusinessController::class, 'postCheckEmail'])->name('business.postCheckEmail');
+    });
 
     Route::get('/invoice/{token}', [SellPosController::class, 'showInvoice'])
         ->name('show_invoice');
@@ -141,6 +150,10 @@ Route::middleware(['setData', 'auth', 'SetSessionData', 'language', 'timezone', 
     Route::post('/business/update', [BusinessController::class, 'postBusinessSettings'])->name('business.postBusinessSettings');
     Route::get('/user/profile', [UserController::class, 'getProfile'])->name('user.getProfile');
     Route::post('/user/update', [UserController::class, 'updateProfile'])->name('user.updateProfile');
+    Route::get('/user/security', [\App\Http\Controllers\SecurityController::class, 'index'])->name('user.security');
+    Route::post('/user/security/on', [\App\Http\Controllers\SecurityController::class, 'turnOn']);
+    Route::post('/user/security/off', [\App\Http\Controllers\SecurityController::class, 'turnOff']);
+    Route::post('/user/security/logout-others', [\App\Http\Controllers\SecurityController::class, 'logoutOthers']);
     Route::post('/user/language', [UserController::class, 'setLanguage'])->name('user.setLanguage');
     Route::post('/user/update-password', [UserController::class, 'updatePassword'])->name('user.updatePassword');
 

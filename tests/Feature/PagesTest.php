@@ -79,7 +79,7 @@ class PagesTest extends TestCase
 
     public function test_console_pages()
     {
-        $this->sweep($this->owner(), fn ($u) => str_starts_with($u, 'superadmin') || in_array($u, ['manage-modules', 'backup', 'user/profile']));
+        $this->sweep($this->consoleOwner(), fn ($u) => str_starts_with($u, 'superadmin') || in_array($u, ['manage-modules', 'backup', 'user/profile']));
     }
 
     public function test_console_is_closed_to_shops()

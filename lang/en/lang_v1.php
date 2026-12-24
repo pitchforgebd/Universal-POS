@@ -1692,4 +1692,5 @@ return [
     'chart_best_month' => 'Best month',
     'chart_date' => 'Date',
     'chart_month' => 'Month',
+    'file_type_not_allowed' => 'This file type is not allowed.',
 ];

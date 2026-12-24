@@ -256,11 +256,11 @@ class InvoiceSchemeController extends Controller
             try {
                 //get_default
                 $business_id = request()->session()->get('user.business_id');
+                $invoice = InvoiceScheme::where('business_id', $business_id)->findOrFail($id);
                 $default = InvoiceScheme::where('business_id', $business_id)
                                 ->where('is_default', 1)
                                  ->update(['is_default' => 0]);
 
-                $invoice = InvoiceScheme::find($id);
                 $invoice->is_default = 1;
                 $invoice->save();
 

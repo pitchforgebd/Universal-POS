@@ -145,6 +145,7 @@ class UserController extends Controller
             if (Hash::check($request->input('current_password'), $user->password)) {
                 $user->password = Hash::make($request->input('new_password'));
                 $user->save();
+                auth()->setUser($user); // stay logged in here, other devices are logged out
                 $output = ['success' => 1,
                     'msg' => __('lang_v1.password_updated_successfully'),
                 ];

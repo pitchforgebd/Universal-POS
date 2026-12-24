@@ -43,6 +43,15 @@ abstract class TestCase extends BaseTestCase
         return User::whereIn('username', $this->ownerNames())->firstOrFail();
     }
 
+    /** The owner with two-step login already set up, as the console demands. */
+    protected function consoleOwner(): User
+    {
+        $owner = $this->owner();
+        \App\Utils\TwoFactor::turnOn($owner, \App\Utils\TwoFactor::newSecret());
+
+        return $owner->fresh();
+    }
+
     private function ownerNames(): array
     {
         return array_map('trim', explode(',', (string) config('constants.administrator_usernames')));
